@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Even & Odd Numbers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #f9f9f9;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .output {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+        .even {
+            color: blue;
+        }
+        .odd {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Show Even & Odd Numbers</h1>
+    <button onclick="showNumbers()">Click Me</button>
+
+    <div class="output">
+        <p class="even" id="evenNumbers"></p>
+        <p class="odd" id="oddNumbers"></p>
+    </div>
+
+    <script>
+        function showNumbers() {
+            let evens = [];
+            let odds = [];
+
+            for (let i = 1; i <= 50; i++) {
+                if (i % 2 === 0) {
+                    evens.push(i);
+                } else {
+                    odds.push(i);
+                }
+            }
+
+            document.getElementById("evenNumbers").innerHTML = "Even Numbers: " + evens.join(" ,")
+            document.getElementById("oddNumbers").innerHTML = "Odd Numbers: " + odds.join(" ,")
+        }
+    </script>
+
+</body>
+</html>

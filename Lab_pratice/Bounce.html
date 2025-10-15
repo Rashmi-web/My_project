@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BALL</title>
+</head>
+<title>Bouncing Ball</title>
+<style>
+    #ball {
+        width: 50px;
+        height: 50px;
+        background: rgb(0, 255, 132);
+        border-radius: 50%;
+        position: relative;
+        animation: bounce 1s infinite ease-in-out;
+        margin-left: 50px;
+    }
+
+    @keyframes bounce {
+
+        0%,
+        100% {
+            top: 0;
+        }
+
+        50% {
+            top: 100px;
+        }
+    }
+    @keyframes bounce1 {
+
+        0%,
+        100% {
+            left: 0;
+        }
+
+        50% {
+            left: 100px;
+        }
+    }
+    @keyframes bounce2 {
+
+        0%,
+        100% {
+            right: 0;
+        }
+
+        50% {
+            right: 100px;
+        }
+    }
+    @keyframes bounce3 {
+
+        0%,
+        100% {
+            top: 0;
+        }
+
+        50% {
+            top: 100px;
+        }
+    }
+
+    #div {
+        display: flex;
+        height: 400px;
+        width: 400px;
+        margin-left: 350px;
+        margin-top: 200px;
+
+    }
+
+    #ball1 {
+        width: 50px;
+        height: 50px;
+        background: violet;
+        border-radius: 50%;
+        position: relative;
+        animation: bounce1 2s infinite ease-in-out;
+        margin-left: 20px;
+
+    }
+
+    #ball2 {
+        width: 50px;
+        height: 50px;
+        background: aqua;
+        border-radius: 50%;
+        position: relative;
+        animation: bounce2 3s infinite ease-in-out;
+        margin-left: 20px;
+
+    }
+
+    #ball3 {
+
+        width: 50px;
+        height: 50px;
+        background: black;
+        border-radius: 50%;
+        position: relative;
+        animation: bounce3 4s infinite ease-in-out;
+        margin-left: 20px;
+
+    }
+
+    #ball4 {
+        width: 50px;
+        height: 50px;
+        background-color: blue;
+        border-radius: 50%;
+        position: relative;
+        animation: bounce2 5s infinite ease-in-out;
+        margin-left: 20px;
+
+    }
+
+    p {
+        text-align: center;
+        color: red;
+    }
+</style>
+
+<body>
+    <h3>Bouncing Ball</h3>
+    <div id="div">
+        <div id="ball">
+            <p color=>1</p>
+        </div>
+        <div id="ball1">
+            <p color=>2</p>
+        </div>
+        <div id="ball2">
+            <p color=>3</p>
+        </div>
+        <div id="ball3">
+            <p color=>4</p>
+        </div>
+        <div id="ball4">
+            <p color=>5</p>
+        </div>
+    </div>
+</body>
+
+</html>

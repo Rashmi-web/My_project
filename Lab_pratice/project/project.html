@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALM Audio Intelligence Interface</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      background: rgba(30,80,160,0.5);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 18px rgba(31,38,135,0.10);
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 100;
+      padding: 0;
+    }
+    .header-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 35px 13px 35px;
+    }
+    .logo {
+      font-weight:700;
+      font-size: 1.5rem;
+      color: #a2d9ff;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .logo-icon {
+      font-size: 2.1rem;
+      color: #00e0ff;
+    }
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+    nav a {
+      color: #ddefff;
+      opacity: 0.85;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color .16s, opacity .18s;
+      border-bottom: 2.5px solid transparent;
+      padding-bottom: 2px;
+      letter-spacing: 0.02em;
+    }
+    nav a:hover,
+    nav a:focus {
+      color: #00e0ff;
+      opacity: 1;
+      border-bottom: 2.5px solid #00e0ff;
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      background: rgba(30,80,160,0.14);
+      color: #b8cffe;
+      text-align: center;
+      padding: 22px 0 13px 0;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      position: fixed;
+      left: 0; bottom: 0;
+      backdrop-filter: blur(10px);
+      z-index:100;
+    }
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0.88;
+    }
+
+    /* Body main */
+    main {
+      padding-top: 95px;
+      padding-bottom: 80px;
+      position: relative;
+      min-height: 97vh;
+    }
+    .glass-container {
+      width: 88%;
+      max-width: 1080px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 22px;
+      margin: 2% auto 2% auto;
+      backdrop-filter: blur(13px);
+      box-shadow: 0 10px 34px rgba(31,38,135,0.21);
+      border: 1px solid rgba(255,255,255,0.20);
+      padding: 48px 48px 42px 48px;
+      position: relative;
+      z-index: 2;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 2.4rem;
+      text-align: center;
+      margin-bottom: 10px;
+      color: #a2d9ff;
+    }
+    p {
+      text-align: center;
+      opacity: 0.85;
+      font-size: 1.13rem;
+    }
+
+    .upload-zone {
+      border: 2px dashed rgba(255,255,255,0.3);
+      border-radius: 16px;
+      padding: 34px 16px;
+      margin: 34px auto 18px auto;
+      text-align: center;
+      transition: 0.3s;
+      background: rgba(35,52,80,0.12);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+    .upload-zone.dragover,
+    .upload-zone:hover,
+    .upload-zone:focus-within {
+      border-color: #00e0ff;
+      background: rgba(255,255,255,0.09);
+      transform: scale(1.02);
+      outline: none;
+    }
+    input[type="file"] { display: none; }
+
+    .btn {
+      background: linear-gradient(135deg, #00c3ff, #0066ff);
+      border: none;
+      padding: 12px 34px;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1.06rem;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 21px auto 0;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      box-shadow: 0 1.5px 10px 0 #1a283d66;
+      user-select: none;
+    }
+    .btn:hover {
+      background: linear-gradient(135deg, #00e0ff, #005bea);
+      transform: translateY(-3px) scale(1.025);
+      box-shadow: 0 4px 24px #02194944;
+    }
+
+    /* Added Buttons Container */
+    .buttons-container {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .secondary-btn {
+      background: transparent;
+      border: 2.5px solid #00c3ff;
+      padding: 10px 28px;
+      border-radius: 12px;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #00c3ff;
+      cursor: pointer;
+      transition: 0.3s;
+      user-select: none;
+    }
+    .secondary-btn:hover {
+      background: #00c3ff;
+      color: #0f2027;
+      box-shadow: 0 4px 20px #00c3ffcc;
+    }
+
+    .audio-player {
+      margin-top: 18px;
+      width: 100%;
+      border-radius: 10px;
+      outline: none;
+      display: block;
+      max-height: 44px;
+    }
+
+    .time-info {
+      font-size: 1rem;
+      color: #a2d9ffcc;
+      text-align: center;
+      margin-top: -6px;
+      user-select: none;
+      font-weight: 400;
+    }
+
+    canvas {
+      width: 100%;
+      height: 170px;
+      margin-top: 22px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.07);
+      display: block;
+    }
+    .analysis-box {
+      margin-top: 28px;
+      background: rgba(255,255,255,0.13);
+      border-radius: 16px;
+      padding: 29px 16px;
+      box-shadow: 0 2px 8px #28406422;
+      min-height: 125px;
+      max-width: 99%;
+      margin-left: auto;
+      margin-right: auto;
+      backdrop-filter: blur(10px);
+      font-size: 1.19rem;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+      position: relative;
+    }
+    .fadeIn {
+      animation: fadeIn 1.1s cubic-bezier(.25,1.5,.5,1);
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px);}
+      100% { opacity: 1; transform: translateY(0);}
+    }
+    .neon-circle {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      filter: blur(70px);
+      animation: pulse 4.3s infinite;
+      z-index: 0;
+      pointer-events:none;
+    }
+    .neon1 { background: #00c3ff; top: -30px; left: 10%; }
+    .neon2 { background: #ff00c8; bottom: -30px; right: 11%; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.35;}
+      50% { transform: scale(1.35); opacity: 0.75;}
+    }
+
+    @media (max-width: 900px){
+      .glass-container { padding: 26px 7vw 19px 7vw;}
+      .header-content { padding: 20px 12px; }
+      nav { gap:16px; }
+    }
+    @media (max-width: 600px){
+      main{padding-top:81px; padding-bottom:64px;}
+      .glass-container { padding: 10px 2vw 13px 2vw;}
+      .header-content {flex-direction: column; align-items: flex-start; gap: 7px;}
+      nav { gap:9px; }
+      .neon-circle { width: 90px; height: 90px; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+</head>
+<body>
+  <div class="neon-circle neon1"></div>
+  <div class="neon-circle neon2"></div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo" aria-label="ALM Audio AI logo">
+        <span class="material-icons logo-icon" aria-hidden="true">headphones</span>
+        ALM <span style="font-weight:300;">Audio AI</span>
+      </div>
+      <nav role="navigation" aria-label="Primary navigation">
+        <a href="#" tabindex="0">Home</a>
+        <a href="#" tabindex="0">Demo</a>
+        <a href="#" tabindex="0">API Docs</a>
+        <a href="#" tabindex="0">Team</a>
+        <a href="#" tabindex="0">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="glass-container fadeIn">
+      <h1>🎧 Audio Language Model Interface</h1>
+      <p>Listen, Think &amp; Understand speech + non-speech together.</p>
+
+      <div class="upload-zone" id="dropZone" tabindex="0" aria-label="Drag and drop audio file or click to select">
+        <label for="audioInput" style="cursor:pointer; display:block;">
+          <p style="font-weight:500; user-select:none;">Drag &amp; drop or click to upload audio</p>
+          <button class="btn" type="button" tabindex="-1">Upload Audio</button>
+          <input type="file" id="audioInput" accept="audio/*" aria-hidden="true" />
+        </label>
+      </div>
+
+      <audio id="audioPlayer" class="audio-player" controls preload="metadata" style="display:none;" aria-label="Uploaded audio playback"></audio>
+      <div class="time-info" id="timeInfo" aria-live="polite" style="display:none;">Duration: 0.00s</div>
+
+      <canvas id="visualizer" aria-label="Audio visualizer"></canvas>
+
+      <div class="buttons-container" id="buttonsContainer" style="display:none;">
+        <button class="btn" id="playPauseBtn" aria-label="Play or pause audio">Play</button>
+        <button class="secondary-btn" id="resetBtn" aria-label="Reset and upload new audio">Reset</button>
+      </div>
+
+      <div id="analysis" class="analysis-box" style="display:none;" role="region" aria-live="polite" aria-atomic="true">
+        <h3 style="color:#a2d9ff">Inference Result</h3>
+        <p id="resultText"></p>
+        <a id="downloadLink" href="#" download="alm_inference_result.txt" style="display:none; color:#00e0ff; font-weight:600; user-select:none;">Download Result</a>
+      </div>
+    </div>
+  </main>
+
+
+  <footer>
+    <div class="footer-content" aria-label="Site copyright and credits">
+      <span class="material-icons" style="font-size:18px;vertical-align:-4px;color:#72dfff;" aria-hidden="true">copyright</span>
+      <span> 2025 ALM Audio AI — Human-like Audio Scene Intelligence</span>
+    </div>
+  </footer>
+
+  <script>
+    const input = document.getElementById('audioInput');
+    const dropZone = document.getElementById('dropZone');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const timeInfo = document.getElementById('timeInfo');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const buttonsContainer = document.getElementById('buttonsContainer');
+    const analysis = document.getElementById('analysis');
+    const resultText = document.getElementById('resultText');
+    const downloadLink = document.getElementById('downloadLink');
+    const canvas = document.getElementById('visualizer');
+    const ctx = canvas.getContext('2d');
+    let audioCtx, analyser, source, dataArray, bufferLength;
+    let audioElem;
+
+    // Canvas fit for HiDPI devices
+    function fitCanvas() {
+      canvas.width = canvas.clientWidth * window.devicePixelRatio;
+      canvas.height = canvas.clientHeight * window.devicePixelRatio;
+      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    }
+    window.addEventListener('resize', fitCanvas);
+    fitCanvas();
+
+    // Upload zone drag and click feedback
+    dropZone.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', e => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+    });
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      handleAudio(e.dataTransfer.files[0]);
+    });
+
+    input.addEventListener('change', e => {
+      if (e.target.files.length) {
+        handleAudio(e.target.files[0]);
+      }
+    });
+
+    // Accessibility Enter/Space triggers file input
+    dropZone.addEventListener('keydown', e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        input.click();
+      }
+    });
+
+    // Main handler for audio file upload and UI setup
+    function handleAudio(file) {
+      if (!file) return;
+      if (!file.type.startsWith("audio/")) {
+        alert("Please upload a valid audio file.");
+        return;
+      }
+
+      if (audioElem) {
+        audioElem.pause();
+        if (audioElem.src) URL.revokeObjectURL(audioElem.src);
+      }
+
+      audioElem = new Audio();
+      audioElem.src = URL.createObjectURL(file);
+      audioElem.crossOrigin = "anonymous";
+      audioElem.controls = false;
+      audioElem.loop = false;
+      audioElem.style.display = 'none';
+
+      audioPlayer.src = audioElem.src;
+      audioPlayer.style.display = 'block';
+
+      buttonsContainer.style.display = 'flex';
+      analysis.style.display = 'none';
+      downloadLink.style.display = 'none';
+      timeInfo.style.display = 'block';
+      timeInfo.textContent = "Loading audio duration…";
+
+      setupVisualizer(audioPlayer);
+      animateWaveform();
+
+      audioPlayer.currentTime = 0;
+      audioPlayer.play();
+
+      playPauseBtn.textContent = 'Pause';
+
+      // Update duration and current time display
+      audioPlayer.onloadedmetadata = () => {
+        timeInfo.textContent = `Duration: ${audioPlayer.duration.toFixed(2)}s | Current Time: 0.00s`;
+      };
+      audioPlayer.ontimeupdate = () => {
+        timeInfo.textContent = `Duration: ${audioPlayer.duration.toFixed(2)}s | Current Time: ${audioPlayer.currentTime.toFixed(2)}s`;
+      };
+
+      // Play/Pause Toggle
+      playPauseBtn.onclick = () => {
+        if (audioPlayer.paused) {
+          audioPlayer.play();
+          playPauseBtn.textContent = 'Pause';
+        } else {
+          audioPlayer.pause();
+          playPauseBtn.textContent = 'Play';
+        }
+      };
+
+      // Reset button to clear interface
+      resetBtn.onclick = resetApp;
+
+      // When audio ends, show simulated inference
+      audioPlayer.onended = () => {
+        playPauseBtn.textContent = 'Play';
+        simulateInference();
+      };
+    }
+
+    // Function to reset to initial state
+    function resetApp() {
+      if (audioElem) {
+        audioElem.pause();
+        if (audioElem.src) URL.revokeObjectURL(audioElem.src);
+      }
+      audioPlayer.pause();
+      audioPlayer.src = '';
+      audioPlayer.style.display = 'none';
+
+      buttonsContainer.style.display = 'none';
+      analysis.style.display = 'none';
+      downloadLink.style.display = 'none';
+      timeInfo.style.display = 'none';
+
+      playPauseBtn.textContent = 'Play';
+      resultText.textContent = '';
+
+      dropZone.innerHTML = `
+        <label for="audioInput" style="cursor:pointer; display:block;">
+          <p style="font-weight:500; user-select:none;">Drag &amp; drop or click to upload audio</p>
+          <button class="btn" type="button" tabindex="-1">Upload Audio</button>
+          <input type="file" id="audioInput" accept="audio/*" aria-hidden="true" />
+        </label>
+      `;
+      // Rebind events for new input
+      bindUploadEvents();
+      fitCanvas();
+    }
+
+    function bindUploadEvents() {
+      const newInput = document.getElementById('audioInput');
+      newInput.addEventListener('change', e => {
+        if(e.target.files.length) {
+          handleAudio(e.target.files[0]);
+        }
+      });
+      const newDropZone = document.getElementById('dropZone');
+      newDropZone.addEventListener('dragover', e => {
+        e.preventDefault();
+        newDropZone.classList.add('dragover');
+      });
+      newDropZone.addEventListener('dragleave', e => {
+        e.preventDefault();
+        newDropZone.classList.remove('dragover');
+      });
+      newDropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        newDropZone.classList.remove('dragover');
+        handleAudio(e.dataTransfer.files[0]);
+      });
+      newDropZone.addEventListener('keydown', e => {
+        if(e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          newInput.click();
+        }
+      });
+    }
+
+    function setupVisualizer(audioElem){
+      if (audioCtx) {
+        audioCtx.close();
+      }
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioCtx.createAnalyser();
+      source = audioCtx.createMediaElementSource(audioElem);
+      source.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      analyser.fftSize = 256;
+      bufferLength = analyser.frequencyBinCount;
+      dataArray = new Uint8Array(bufferLength);
+    }
+
+    function animateWaveform() {
+      fitCanvas();
+      if (!analyser) return;
+      analyser.getByteFrequencyData(dataArray);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const widthPx = canvas.clientWidth;
+      const heightPx = canvas.clientHeight;
+      const barWidth = (widthPx / bufferLength) * 2.5;
+      let x = 0;
+      for (let i=0; i < bufferLength; i++) {
+        const barHeight = dataArray[i] / 2.1;
+        const gradient = ctx.createLinearGradient(0, heightPx - barHeight, 0, heightPx);
+        gradient.addColorStop(0, '#00e0ff');
+        gradient.addColorStop(1, '#0077ff');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(x, heightPx - barHeight, barWidth, barHeight);
+        x += barWidth + 1;
+      }
+      requestAnimationFrame(animateWaveform);
+    }
+
+    function simulateInference() {
+      setTimeout(() => {
+        analysis.style.display = 'block';
+        const inferenceText = 
+`ALM inferred:
+- Background airplane and announcement sounds imply proximity to an airport.
+- Presence of multilingual voices (English, Mandarin, Hindi).
+- Environmental sounds along with speech indicate a multilingual metropolitan airport scene.
+
+*Replace this simulation with your live AI model backend integration.*`;
+        resultText.textContent = inferenceText;
+
+        const blob = new Blob([inferenceText], {type: 'text/plain'});
+        const url = URL.createObjectURL(blob);
+        downloadLink.href = url;
+        downloadLink.style.display = 'inline';
+      }, 2500);
+    }
+
+    bindUploadEvents();
+  </script>
+</body>
+</html>

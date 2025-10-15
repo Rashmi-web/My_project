@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            padding-top: 80px;
+            font-family: Arial, sans-serif;
+        }
+
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+
+            background-color: #921313;
+            color: white;
+            padding: 15px;
+            z-index: 1000;
+        }
+
+        .site-header nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .site-header nav a:hover {
+            text-decoration: underline;
+        }
+
+        main section {
+            padding: 50px;
+            border-bottom: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+
+        <h1>My Website</h1>
+
+        <nav>
+
+            <a href="#">Home</a>
+
+            <a href="#">About</a>
+
+            <a href="#">Contact</a>
+
+        </nav>
+
+    </header>
+
+    <main>
+        <section>
+            <h2>Content Section 1</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at.</p>
+        </section>
+        <section>
+            <h2>Content Section 2</h2>
+            <p>Scroll down to see the header stay fixed at the top of the page.</p>
+        </section>
+        <section>
+            <h2>Content Section 3</h2>
+            <p>More content... Keep scrolling to test the sticky header.</p>
+        </section>
+        <section>
+            <h2>Content Section 4</h2>
+            <p>End of the page content.</p>
+        </section>
+    </main>
+</body>
+
+</html>
